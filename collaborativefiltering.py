@@ -3251,6 +3251,10 @@ def get_top_similar_items(similarity_df, target_item, top_n=50, item1_col='Item_
             return pd.DataFrame()
         
         # Sort by similarity score in descending order and return top N
+        # Convert similarity_col to numeric, handling mixed data types
+        all_similarities[similarity_col] = pd.to_numeric(all_similarities[similarity_col], errors='coerce')
+        # Remove rows with NaN similarity scores  
+        all_similarities = all_similarities.dropna(subset=[similarity_col])
         top_similarities = all_similarities.nlargest(top_n, similarity_col).reset_index(drop=True)
         
         return top_similarities
